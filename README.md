@@ -121,6 +121,16 @@ La publicación utiliza la rama `gh-pages` y la carpeta raíz `/(root)`.
 ## Estructura del proyecto
 
 ```text
+evidencias/
+├── 01_Catalogo_Edge_Chrome.png
+├── 02_Inicio_Edge_Chrome.png
+├── 03_Vuelos_Edge_Chrome.png
+├── 04_Hoteles_Edge_Chrome.png
+├── 05_Modo_Oscuro_Edge_Chrome.png
+├── 06_Responsividad_Tablet_Edge_Chrome.png
+├── 07_Responsividad_Movil_Edge_Chrome.png
+└── 08_Detalle_Movil_Edge_Chrome.png
+
 public/
 ├── 404.html
 ├── favicon.svg
@@ -161,6 +171,7 @@ README.md
 
 ### Organización
 
+- **evidencias:** capturas de las pruebas de compatibilidad y diseño responsivo.
 - **public:** archivos estáticos, iconos y recursos para GitHub Pages y MSW.
 - **components:** componentes reutilizables de la interfaz.
 - **graphql:** configuración de Apollo Client y consultas GraphQL.
@@ -268,4 +279,126 @@ Apollo Client administra las consultas GraphQL y su caché de resultados.
 
 La aplicación dispone de las siguientes secciones:
 
-- **Inicio:** presentación de MundoViajes y acceso a los destinos turísticos
+- **Inicio:** presentación de MundoViajes y acceso a los destinos turísticos.
+- **Destinos:** catálogo de destinos turísticos con información, actividades y acceso a vuelos y hoteles.
+- **Detalle del destino:** presentación de vuelos y hoteles asociados al destino seleccionado.
+- **Página no encontrada:** manejo de rutas inexistentes.
+- **Modo claro y oscuro:** opción de cambio de tema desde el encabezado.
+
+## Pruebas automatizadas
+
+El proyecto incorpora pruebas automatizadas mediante Vitest y React Testing Library, organizadas en `src/test/`:
+
+- `destinosService.test.js`: servicio REST de destinos.
+- `Destinos.test.jsx`: componente de listado de destinos.
+- `graphqlQueries.test.js`: consultas GraphQL.
+- `DetalleDestino.test.jsx`: componente de detalle del destino.
+
+Estas pruebas complementan las verificaciones manuales de compatibilidad y diseño responsivo descritas a continuación. No se presentan como sustituto de las pruebas en navegadores.
+
+## Pruebas de compatibilidad entre navegadores
+
+Como complemento a la entrega de la Semana 05, se documentan las pruebas manuales de la aplicación publicada en GitHub Pages, utilizando Microsoft Edge y Google Chrome.
+
+### Metodología
+
+Se compararon las vistas de la aplicación en ambos navegadores, abiertos simultáneamente, utilizando el mismo destino (París) para las consultas de vuelos y hoteles. Se revisaron la presentación de los contenidos, la navegación entre las vistas, los resultados de los servicios simulados y la visualización del modo oscuro.
+
+Para las pruebas de diseño responsivo se utilizaron las herramientas de desarrollador de ambos navegadores, configurando las mismas dimensiones de pantalla. En las capturas, Microsoft Edge se encuentra a la izquierda y Google Chrome a la derecha.
+
+### Resultados de compatibilidad
+
+| Verificación | Microsoft Edge | Google Chrome | Evidencia |
+| --- | --- | --- | --- |
+| Visualización del catálogo de destinos | Correcta | Correcta | 01 |
+| Visualización de la página de inicio | Correcta | Correcta | 02 |
+| Presentación de vuelos de París | Correcta | Correcta | 03 |
+| Presentación de hoteles de París | Correcta | Correcta | 04 |
+| Visualización del modo oscuro | Correcta | Correcta | 05 |
+| Activación de Mock Service Worker | Confirmada | Confirmada | 06–08 |
+| Solicitud REST `GET /api/destinos` | 200 OK | 200 OK | 06–08 |
+| Consulta GraphQL `ObtenerVuelos` | 200 OK | 200 OK | 06–08 |
+| Consulta GraphQL `ObtenerHoteles` | 200 OK | 200 OK | 06–08 |
+
+Los registros visibles en las consolas de desarrollo muestran la activación de MSW y respuestas exitosas de las operaciones REST y GraphQL simuladas. Los registros corresponden a las consultas realizadas durante la sesión de navegación; no implican que cada cambio de tamaño de pantalla genere una nueva solicitud.
+
+## Pruebas de diseño responsivo
+
+### Dimensiones evaluadas
+
+| Formato | Dimensiones de la vista | Método |
+| --- | --- | --- |
+| Escritorio | Ventanas de navegador en paralelo | Visualización directa |
+| Tablet | 768 × 1024 px | Emulación mediante DevTools |
+| Móvil | 390 × 844 px | Emulación mediante DevTools |
+
+Las pruebas de tablet y móvil se realizaron en orientación vertical mediante emulación de pantalla, no en dispositivos físicos.
+
+### Resultados de responsividad
+
+| Vista evaluada | Microsoft Edge | Google Chrome | Observación |
+| --- | --- | --- | --- |
+| Escritorio: catálogo y detalle | Correcta | Correcta | Tarjetas distribuidas en dos columnas en las vistas capturadas. |
+| Tablet: detalle de París | Correcta | Correcta | Tarjetas de vuelos reorganizadas en una columna. |
+| Móvil: inicio | Correcta | Correcta | Encabezado reorganizado, textos ajustados y botón de exploración visible. |
+| Móvil: detalle de París | Correcta | Correcta | Encabezado y contenido ajustados al ancho disponible, con tarjetas en una columna. |
+
+En las áreas visibles de las capturas no se observan desbordamientos horizontales ni diferencias relevantes de distribución entre los navegadores. El contenido que excede la altura de la pantalla se presenta mediante desplazamiento vertical.
+
+## Evidencias visuales
+
+Las capturas se encuentran en la carpeta `evidencias/`, ubicada en la raíz del proyecto. Todas muestran la versión publicada en GitHub Pages, con Microsoft Edge a la izquierda y Google Chrome a la derecha.
+
+### 01. Catálogo de destinos en escritorio
+
+Se observa la presentación de destinos, países, descripciones, actividades y botones de acceso al detalle.
+
+![Catálogo de destinos en escritorio: Microsoft Edge y Google Chrome](evidencias/01_Catalogo_Edge_Chrome.png)
+
+### 02. Página de inicio en escritorio
+
+Se observa el encabezado, la navegación, el botón de exploración y el pie de página.
+
+![Página de inicio en escritorio: Microsoft Edge y Google Chrome](evidencias/02_Inicio_Edge_Chrome.png)
+
+### 03. Consulta de vuelos en escritorio
+
+Se presentan los vuelos de París con aerolíneas, origen, destino, duración, fechas, disponibilidad y precios coincidentes.
+
+![Consulta de vuelos en escritorio: Microsoft Edge y Google Chrome](evidencias/03_Vuelos_Edge_Chrome.png)
+
+### 04. Consulta de hoteles en escritorio
+
+Se presentan los hoteles de París con categoría, fechas, disponibilidad y precio por noche.
+
+![Consulta de hoteles en escritorio: Microsoft Edge y Google Chrome](evidencias/04_Hoteles_Edge_Chrome.png)
+
+### 05. Modo oscuro en escritorio
+
+Se observa la aplicación del tema oscuro en la vista de vuelos de París en ambos navegadores.
+
+![Modo oscuro en escritorio: Microsoft Edge y Google Chrome](evidencias/05_Modo_Oscuro_Edge_Chrome.png)
+
+### 06. Responsividad en tablet (768 × 1024 px)
+
+Se observa el detalle de París con las tarjetas de vuelos en una columna y los registros exitosos de MSW en las consolas.
+
+![Responsividad en tablet (768 × 1024 px): Microsoft Edge y Google Chrome](evidencias/06_Responsividad_Tablet_Edge_Chrome.png)
+
+### 07. Responsividad en móvil (390 × 844 px)
+
+Se observa la página de inicio con el encabezado reorganizado, el texto ajustado y el botón de exploración visible.
+
+![Responsividad en móvil (390 × 844 px): Microsoft Edge y Google Chrome](evidencias/07_Responsividad_Movil_Edge_Chrome.png)
+
+### 08. Detalle del destino en móvil (390 × 844 px)
+
+Se observa el detalle de París y la sección de vuelos adaptados al ancho de pantalla, con los registros de las consultas en las consolas.
+
+![Detalle del destino en móvil (390 × 844 px): Microsoft Edge y Google Chrome](evidencias/08_Detalle_Movil_Edge_Chrome.png)
+
+## Conclusiones de las pruebas
+
+Las evidencias documentadas muestran resultados consistentes en Microsoft Edge y Google Chrome para las vistas y operaciones evaluadas. Se observa la presentación de los datos REST y GraphQL simulados, la visualización del modo oscuro y la adaptación de la interfaz a las dimensiones de escritorio, tablet y móvil indicadas.
+
+El alcance de estas verificaciones corresponde a los dos navegadores y a las vistas documentadas; no constituye una certificación de compatibilidad con todos los navegadores o dispositivos.
