@@ -401,4 +401,3 @@ Se observa el detalle de París y la sección de vuelos adaptados al ancho de pa
 
 Las evidencias documentadas muestran resultados consistentes en Microsoft Edge y Google Chrome para las vistas y operaciones evaluadas. Se observa la presentación de los datos REST y GraphQL simulados, la visualización del modo oscuro y la adaptación de la interfaz a las dimensiones de escritorio, tablet y móvil indicadas.
 
-El alcance de estas verificaciones corresponde a los dos navegadores y a las vistas documentadas; no constituye una certificación de compatibilidad con todos los navegadores o dispositivos.
